@@ -1,0 +1,33 @@
+hello frhoellmo  sijrarvis# Q-FLOW :: Role 1 :: Quantum-Inspired Optimization Engine
+# Raspberry Pi OS 64-bit (Bookworm or Trixie) / Ubuntu JetPack (Python 3.11+) / Windows dev
+#
+#   python3 -m venv qflow_env
+#   source qflow_env/bin/activate        # Windows: qflow_env\Scripts\activate
+#   pip install -r requirements.txt
+#
+# The four qiskit pins are exact because they define solver behaviour, and each
+# has a manylinux_2_28 aarch64 wheel (Bookworm carries glibc 2.36).
+#
+# networkx/numpy/scipy get one major-version cap each and no Python-version
+# bounds: pip already chooses the release matching the interpreter, so on
+# Bookworm (3.11) it picks networkx 3.6.1 / numpy 2.4.6 / scipy 1.17.1, and on
+# Trixie or the Windows dev box (3.13) networkx 3.7 / numpy 2.5.5 / scipy
+# 1.18.1.  The self-test passes on the 3.13 set and on networkx 3.6.1; the
+# 3.11 numpy/scipy builds are wheel-verified, not run (no Pi reachable here).
+#
+# docplex (pulled by qiskit-optimization) is the only sdist in the tree.  It is
+# pure Python, so pip's build isolation installs setuptools inside its own build
+# environment; no extra pin is needed.
+#
+# qiskit-algorithms is present for COBYLA only.  qiskit_algorithms.QAOA is
+# deliberately not used: its sampler primitive emits an instruction qiskit-aer
+# rejects.  MDPr1.py always runs the native QAOAAnsatz + AerSimulator loop.
+qiskit==2.5.1
+qiskit-optimization==0.7.0
+qiskit-aer==0.17.2
+# qiskit-algorithms is OPTIONAL: only supplies COBYLA, and the engine falls
+# back to scipy.optimize.minimize when it is absent (as on this host).
+# qiskit-algorithms==0.4.0
+networkx>=3.4,<4
+numpy>=2.2,<3
+scipy>=1.16,<2

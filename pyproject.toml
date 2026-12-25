@@ -1,0 +1,8 @@
+[project]
+name = "mdpr1"
+version = "1.0.0"
+description = "Q-FLOW: QAOA traffic signal control engine, live TfL/TomTom telemetry bridge, and Arduino UNO R4 WiFi firmware"
+requires-python = ">=3.10"
+authors = [
+    { name = "durgaprasadanantha2026", email = "294017440+durgaprasadanantha2026@users.noreply.github.com" },
+]

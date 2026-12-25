@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Q-FLOW: self-test",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/MDPr1.py",
+      "args": ["--self-test"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false
+    },
+    {
+      "name": "Q-FLOW: simulation (no hardware)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/MDPr1.py",
+      "args": ["--arduino-ip", "127.0.0.1", "--interval", "2.0"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false
+    },
+    {
+      "name": "Q-FLOW: hardware (no simulator)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/MDPr1.py",
+      "args": ["--no-simulator", "--arduino-ip", "192.168.1.150", "--cycles", "0"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false
+    }
+  ]
+}
